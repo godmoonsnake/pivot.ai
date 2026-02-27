@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PIVOT INTEL — Autonomous Market Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./public/css/style.css"/>
+</head>
+<body>
+
+<!-- ── Global overlays ─────────────────────────────────────── -->
+<div class="crt"></div>
+<div class="scan"></div>
+<canvas id="canvas"></canvas>
+
+<!-- ═══════════ HISTORY PANEL (slide-in drawer) ════════════ -->
+<div class="hist-overlay" id="hist-overlay"></div>
+<div class="hist-panel" id="hist-panel">
+  <div class="hist-head">
+    <div>
+      <div class="hist-title">Search History</div>
+      <div class="hist-sub">PREVIOUS INTELLIGENCE REPORTS</div>
+    </div>
+    <button class="hist-close" id="hist-close-btn">✕ CLOSE</button>
+  </div>
+  <div class="hist-body" id="hist-body">
+    <div class="hist-empty">◈<br><br>NO SEARCHES YET<br><br>Run your first analysis<br>to see history here</div>
+  </div>
+</div>
+
+<!-- ═══════════════ HOME SCREEN ════════════════════════════ -->
+<div id="home" class="screen active">
+  <div class="hex-bg"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+
+  <nav class="nav">
+    <div class="logo"><div class="logo-dot"></div>PIVOT INTEL</div>
+    <div class="nav-r">
+      <span>SIGNALS</span>
+      <span>AGENTS</span>
+      <span>DOCS</span>
+      <span class="nav-history-btn" id="nav-history-btn">⊞ HISTORY</span>
+      <span class="nav-version">v2.0</span>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="badge"><div class="badge-pulse"></div>AUTONOMOUS MARKET INTELLIGENCE SYSTEM</div>
+    <h1 class="headline">Predict Startup Pivots<br><span class="g">Before the Market</span></h1>
+    <p class="sub">Five autonomous AI agents continuously monitor hiring patterns, GitHub velocity, founder signals, patent filings and market shifts — surfacing strategic pivot intelligence weeks before public announcement.</p>
+
+    <div class="igroup">
+      <div class="iwrap">
+        <span class="iprefix">⌕</span>
+        <input type="text" id="sinput" placeholder="Enter company name (e.g. Synthara AI)" autocomplete="off"/>
+      </div>
+      <button class="rbtn" id="run-btn">RUN INTEL ▶</button>
+    </div>
+
+    <div class="xtags">
+      <span>TRY:</span>
+      <span class="xtag" data-company="Synthara AI">Synthara AI</span>
+      <span class="xtag" data-company="Notion">Notion</span>
+      <span class="xtag" data-company="Figma">Figma</span>
+      <span class="xtag" data-company="Stripe">Stripe</span>
+      <span class="xtag" data-company="Vercel">Vercel</span>
+      <span class="xtag" data-company="Linear">Linear</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="sv">2,400+</div><div class="sl">Startups Tracked</div></div>
+      <div class="stat"><div class="sv">5</div><div class="sl">Autonomous Agents</div></div>
+      <div class="stat"><div class="sv">87%</div><div class="sl">Prediction Accuracy</div></div>
+      <div class="stat"><div class="sv">14d</div><div class="sl">Avg Lead Time</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ LOADING SCREEN ═════════════════════════ -->
+<div id="loading" class="screen">
+  <div class="matrix-wrap" id="mwrap"></div>
+  <div class="orbital-wrap">
+    <div class="oring or1"></div>
+    <div class="oring or2"></div>
+    <div class="oring or3"></div>
+    <div class="oring or4"></div>
+    <div class="ocenter">◈</div>
+  </div>
+  <div class="ltxt-top">INITIALIZING INTELLIGENCE AGENTS</div>
+  <div class="ltxt-main" id="ltarget">—</div>
+  <div class="lbar-wrap"><div class="lbar" id="lbar"></div></div>
+  <div class="lstatus" id="lstatus">SCANNING SIGNALS<span class="lcursor">█</span></div>
+</div>
+
+<!-- ═══════════════ DASHBOARD SCREEN ═══════════════════════ -->
+<div id="dashboard" class="screen">
+  <div class="dnav">
+    <div class="dnav-l">
+      <div class="logo"><div class="logo-dot"></div>PIVOT INTEL</div>
+      <div class="sep"></div>
+      <span class="dnav-label">Target:</span>
+      <span class="dtarget" id="dtarget">—</span>
+      <span class="ltag">LIVE ANALYSIS</span>
+    </div>
+    <div class="dnav-r">
+      <button class="bbtn" id="dash-history-btn">⊞ HISTORY</button>
+      <button class="bbtn" id="new-search-btn">← NEW SEARCH</button>
+    </div>
+  </div>
+
+  <div class="dbody">
+    <!-- ── Sidebar ── -->
+    <div class="dside">
+      <div>
+        <div class="slabel">Autonomous Agents</div>
+        <div id="agentlist"></div>
+      </div>
+      <div>
+        <div class="slabel">Signal Radar</div>
+        <div class="radar-center">
+          <svg id="radar-svg" width="230" height="230"></svg>
+        </div>
+      </div>
+      <div>
+        <div class="slabel">Agent Log</div>
+        <div id="logbox"></div>
+      </div>
+    </div>
+
+    <!-- ── Main content — filled by JS ── -->
+    <div class="dmain" id="dmain">
+      <div id="pp" class="pp">AGENTS PROCESSING<span class="lcursor">█</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- JS loaded last for performance -->
+<script src="./public/js/app.js"></script>
+</body>
+</html>
